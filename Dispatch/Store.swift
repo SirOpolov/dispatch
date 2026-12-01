@@ -124,7 +124,7 @@ class Store {
     func connect(_ account: Account, password: String) async throws -> Account {
         var checked = account
         do {
-            let imap = try await IMAP(account: account, password: password)
+            let imap = try await IMAP(host: account.imapHost, port: account.imapPort, login: account.login, password: password)
             defer { imap.close() }
             let folders = try await imap.folders()
             checked.spam = folders.spam
@@ -144,7 +144,7 @@ class Store {
     }
 
     func add(_ account: Account, password: String) {
-        savePassword(password, for: account.id)
+        keychain.set(password, for: account.id.uuidString)
         if let index = accounts.firstIndex(where: { $0.id == account.id }) {
             accounts[index] = account
         } else {
@@ -159,7 +159,7 @@ class Store {
 
     func remove(_ account: Account) {
         accounts.removeAll { $0.id == account.id }
-        deletePassword(for: account.id)
+        keychain.delete(account.id.uuidString)
         try? FileManager.default.removeItem(at: directory(account.id))
         saveAccounts()
         if accounts.count < 2 {
@@ -392,7 +392,7 @@ class Store {
 
     private func download(_ original: Account) async throws -> [Mail] {
         var account = original
-        let imap = try await IMAP(account: account, password: loadPassword(for: account.id))
+        let imap = try await open(account)
         defer { imap.close() }
         if account.folders == nil {
             let folders = try await imap.folders()
@@ -423,11 +423,7 @@ class Store {
                 }
             }
             let known = Set(all.filter { $0.folder == folder }.map(\.uid))
-            var loaded = try await imap.headers(uids.filter { !known.contains($0) }, folder: folder)
-            for index in loaded.indices {
-                loaded[index].account = account.id
-                loaded[index].fetched = .now
-            }
+            let loaded = try await imap.headers(uids.filter { !known.contains($0) }, folder: folder).map { mail($0, account: account.id, fetched: .now) }
             all += loaded
             fresh += loaded
             if folder == "INBOX", let spam = account.spam {
@@ -497,9 +493,13 @@ class Store {
     }
 
     private func withIMAP<T>(_ account: Account, _ work: (IMAP) async throws -> T) async throws -> T {
-        let imap = try await IMAP(account: account, password: loadPassword(for: account.id))
+        let imap = try await open(account)
         defer { imap.close() }
         return try await work(imap)
+    }
+
+    private func open(_ account: Account) async throws -> IMAP {
+        try await IMAP(host: account.imapHost, port: account.imapPort, login: account.login, password: loadPassword(for: account.id))
     }
 
     private func updateAccount(_ account: Account) {

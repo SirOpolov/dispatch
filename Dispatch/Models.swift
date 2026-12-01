@@ -1,7 +1,6 @@
 import Foundation
 import GlassMail
 import GlassUI
-import Security
 
 struct Account: Codable, Identifiable, Hashable {
     var id = UUID()
@@ -166,63 +165,15 @@ func outgoing(account: Account, draft: Draft) -> OutgoingMail {
     OutgoingMail(from: account.email, name: account.name, to: addresses(draft.to), cc: addresses(draft.cc), subject: draft.subject, body: draft.body, attachments: draft.attachments, inReplyTo: draft.reply)
 }
 
-func folderName(_ name: String) -> String {
-    let last = name.split(whereSeparator: { $0 == "/" || $0 == "." }).last.map(String.init) ?? name
-    var result = ""
-    var rest = Substring(last)
-    while let amp = rest.firstIndex(of: "&") {
-        result += rest[..<amp]
-        let after = rest[rest.index(after: amp)...]
-        guard let dash = after.firstIndex(of: "-") else {
-            return result + after
-        }
-        let chunk = after[..<dash]
-        if chunk.isEmpty {
-            result += "&"
-        } else {
-            var encoded = chunk.replacingOccurrences(of: ",", with: "/")
-            while encoded.count % 4 != 0 {
-                encoded += "="
-            }
-            if let data = Data(base64Encoded: encoded), let text = String(data: data, encoding: .utf16BigEndian) {
-                result += text
-            }
-        }
-        rest = after[after.index(after: dash)...]
-    }
-    return result + rest
-}
+/// The Keychain of Dispatch, with the password of every account under its id.
+let keychain = Keychain(service: "dispatch")
 
-func savePassword(_ password: String, for id: UUID) {
-    deletePassword(for: id)
-    let query: [String: Any] = [
-        kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "dispatch",
-        kSecAttrAccount as String: id.uuidString,
-        kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock,
-        kSecValueData as String: Data(password.utf8),
-    ]
-    SecItemAdd(query as CFDictionary, nil)
-}
-
+/// The stored password of an account, empty when there is none.
 func loadPassword(for id: UUID) -> String {
-    let query: [String: Any] = [
-        kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "dispatch",
-        kSecAttrAccount as String: id.uuidString,
-        kSecReturnData as String: true,
-        kSecMatchLimit as String: kSecMatchLimitOne,
-    ]
-    var result: AnyObject?
-    SecItemCopyMatching(query as CFDictionary, &result)
-    return (result as? Data).map { String(decoding: $0, as: UTF8.self) } ?? ""
+    keychain.string(for: id.uuidString) ?? ""
 }
 
-func deletePassword(for id: UUID) {
-    let query: [String: Any] = [
-        kSecClass as String: kSecClassGenericPassword,
-        kSecAttrService as String: "dispatch",
-        kSecAttrAccount as String: id.uuidString,
-    ]
-    SecItemDelete(query as CFDictionary)
+/// A received mail of `account` as Dispatch stores it, with the time it was fetched.
+func mail(_ header: MailHeader, account: UUID, fetched: Date) -> Mail {
+    Mail(uid: header.uid, folder: header.folder, from: header.from, to: header.to, cc: header.cc, subject: header.subject, date: header.date, seen: header.seen, flagged: header.flagged, messageID: header.messageID, account: account, fetched: fetched)
 }

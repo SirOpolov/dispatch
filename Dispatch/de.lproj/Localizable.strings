@@ -26,7 +26,6 @@
 "Attach File" = "Datei anhängen";
 "Attach Photo" = "Foto anhängen";
 "Attachment could not be opened" = "Anhang konnte nicht geöffnet werden";
-"Attachment" = "Anhang";
 "Attachments" = "Anhänge";
 "Auto-Delete" = "Automatisch löschen";
 "Auto-Delete…" = "Automatisch löschen…";
@@ -45,7 +44,6 @@
 "Compose" = "E-Mail schreiben";
 "Connect" = "Verbinden";
 "Connected to %@" = "Verbunden mit %@";
-"Connection closed by server" = "Verbindung vom Server getrennt";
 "Custom Icon" = "Eigenes Icon";
 "Custom icon removed" = "Eigenes Icon entfernt";
 "Date: %@" = "Datum: %@";
@@ -57,7 +55,6 @@
 "Developer" = "Entwickler";
 "Domain Is Spam (%@)" = "Domain ist Spam (%@)";
 "Done" = "Fertig";
-"Email not found" = "E-Mail nicht gefunden";
 "Email" = "E-Mail";
 "Emails older than this, counted from when the app fetched them, move to the trash on the next fetch. In the trash they are deleted permanently. Favorites are kept." = "Ältere E-Mails, gezählt ab dem Abruf durch die App, wandern beim nächsten Abruf in den Papierkorb. Im Papierkorb werden sie endgültig gelöscht. Favoriten bleiben erhalten.";
 "Favorite" = "Favorit";

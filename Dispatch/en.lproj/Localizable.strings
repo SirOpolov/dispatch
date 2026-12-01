@@ -26,7 +26,6 @@
 "Attach File" = "Attach File";
 "Attach Photo" = "Attach Photo";
 "Attachment could not be opened" = "Attachment could not be opened";
-"Attachment" = "Attachment";
 "Attachments" = "Attachments";
 "Auto-Delete" = "Auto-Delete";
 "Auto-Delete…" = "Auto-Delete…";
@@ -45,7 +44,6 @@
 "Compose" = "Compose";
 "Connect" = "Connect";
 "Connected to %@" = "Connected to %@";
-"Connection closed by server" = "Connection closed by server";
 "Custom Icon" = "Custom Icon";
 "Custom icon removed" = "Custom icon removed";
 "Date: %@" = "Date: %@";
@@ -57,7 +55,6 @@
 "Developer" = "Developer";
 "Domain Is Spam (%@)" = "Domain Is Spam (%@)";
 "Done" = "Done";
-"Email not found" = "Email not found";
 "Email" = "Email";
 "Emails older than this, counted from when the app fetched them, move to the trash on the next fetch. In the trash they are deleted permanently. Favorites are kept." = "Emails older than this, counted from when the app fetched them, move to the trash on the next fetch. In the trash they are deleted permanently. Favorites are kept.";
 "Favorite" = "Favorite";

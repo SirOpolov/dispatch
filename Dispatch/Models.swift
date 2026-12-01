@@ -1,4 +1,5 @@
 import Foundation
+import GlassUI
 import Security
 
 struct Account: Codable, Identifiable, Hashable {
@@ -42,14 +43,14 @@ struct Account: Codable, Identifiable, Hashable {
 
     func title(_ filter: Filter) -> String {
         switch filter {
-        case .unread: String(localized: "Unread")
-        case .read: String(localized: "Read")
-        case .all: String(localized: "All")
-        case .favorites: String(localized: "Favorites")
-        case .verified: String(localized: "Verified")
-        case .shared: String(localized: "All Emails")
+        case .unread: tr("Unread")
+        case .read: tr("Read")
+        case .all: tr("All")
+        case .favorites: tr("Favorites")
+        case .verified: tr("Verified")
+        case .shared: tr("All Emails")
         case .folder(let name):
-            name == spam ? String(localized: "Spam") : name == trash ? String(localized: "Trash") : name == sent ? String(localized: "Sent") : folderName(name)
+            name == spam ? tr("Spam") : name == trash ? tr("Trash") : name == sent ? tr("Sent") : folderName(name)
         }
     }
 

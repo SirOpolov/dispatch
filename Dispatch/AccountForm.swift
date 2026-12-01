@@ -1,3 +1,4 @@
+import GlassUI
 import SwiftUI
 
 struct AccountForm: View {
@@ -74,7 +75,7 @@ struct AccountForm: View {
         .sensoryFeedback(.error, trigger: failure) { _, new in
             new != nil
         }
-        .navigationTitle(editing ? account.title : String(localized: "Add Account"))
+        .navigationTitle(editing ? account.title : tr("Add Account"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if !editing {

@@ -1,5 +1,6 @@
 import BackgroundTasks
 import Foundation
+import GlassUI
 import Observation
 import UserNotifications
 
@@ -12,7 +13,7 @@ func scheduleRefresh() {
 }
 
 func mailCount(_ count: Int) -> String {
-    count == 1 ? String(localized: "1 email") : String(localized: "\(count) emails")
+    count == 1 ? tr("1 email") : tr("\(count) emails")
 }
 
 @MainActor
@@ -112,10 +113,10 @@ class Store {
         if let account {
             currentID = account.id
             unified = false
-            confirm(String(localized: "Switched to \(account.title)"))
+            confirm(tr("Switched to \(account.title)"))
         } else {
             unified = true
-            confirm(String(localized: "Unified Inbox"))
+            confirm(tr("Unified Inbox"))
         }
     }
 
@@ -152,7 +153,7 @@ class Store {
         unified = false
         currentID = account.id
         note("Account saved: " + account.email)
-        confirm(String(localized: "Connected to \(account.email)"))
+        confirm(tr("Connected to \(account.email)"))
     }
 
     func remove(_ account: Account) {
@@ -165,7 +166,7 @@ class Store {
         }
         currentID = accounts.first?.id
         note("Account removed: " + account.email)
-        confirm(String(localized: "Account removed"))
+        confirm(tr("Account removed"))
     }
 
     func save(_ provider: Provider) {
@@ -174,7 +175,7 @@ class Store {
         } else {
             providers.append(provider)
         }
-        confirm(String(localized: "Provider saved"))
+        confirm(tr("Provider saved"))
     }
 
     func trust(_ rule: String) {
@@ -182,7 +183,7 @@ class Store {
         guard !clean.isEmpty, !trusted.contains(clean) else { return }
         trusted.append(clean)
         blocked.removeAll { $0 == clean }
-        confirm(String(localized: "\(clean) is trusted"))
+        confirm(tr("\(clean) is trusted"))
     }
 
     func block(_ rule: String) async {
@@ -192,9 +193,9 @@ class Store {
         trusted.removeAll { $0 == clean }
         let junk = mails.filter { $0.inbox && matches(clean, $0.from) }
         if junk.isEmpty {
-            confirm(String(localized: "\(clean) is marked as spam"))
+            confirm(tr("\(clean) is marked as spam"))
         } else {
-            await move(junk, to: .spam, String(localized: "\(mailCount(junk.count)) from \(clean) moved to spam"))
+            await move(junk, to: .spam, tr("\(mailCount(junk.count)) from \(clean) moved to spam"))
         }
     }
 
@@ -224,7 +225,7 @@ class Store {
     func refresh() async {
         let count = await sync()
         if error == nil {
-            confirm(count == 0 ? String(localized: "No new emails") : String(localized: "\(mailCount(count)) new"))
+            confirm(count == 0 ? tr("No new emails") : tr("\(mailCount(count)) new"))
         } else {
             toast = error
             failed += 1
@@ -274,18 +275,18 @@ class Store {
 
     func setSeen(_ list: [Mail], _ seen: Bool) async {
         if await mark(list, "\\Seen", seen, { $0.seen = seen }) {
-            confirm(seen ? String(localized: "Marked as read") : String(localized: "Marked as unread"))
+            confirm(seen ? tr("Marked as read") : tr("Marked as unread"))
         }
     }
 
     func setFlagged(_ list: [Mail], _ flagged: Bool) async {
         if await mark(list, "\\Flagged", flagged, { $0.flagged = flagged }) {
-            confirm(flagged ? String(localized: "Added to favorites") : String(localized: "Removed from favorites"))
+            confirm(flagged ? tr("Added to favorites") : tr("Removed from favorites"))
         }
     }
 
     func delete(_ list: [Mail]) async {
-        await move(list, to: .trash, String(localized: "\(mailCount(list.count)) deleted"))
+        await move(list, to: .trash, tr("\(mailCount(list.count)) deleted"))
     }
 
     func move(_ list: [Mail], to destination: Destination, _ text: String) async {
@@ -325,7 +326,7 @@ class Store {
 
     func move(_ list: [Mail], to folder: String) async {
         let name = list.first.flatMap(account(of:))?.title(.folder(folder)) ?? folderName(folder)
-        await move(list, to: .folder(folder), String(localized: "Moved to \(name)"))
+        await move(list, to: .folder(folder), tr("Moved to \(name)"))
     }
 
     func setRetention(_ days: Int, for folder: String) {
@@ -334,14 +335,14 @@ class Store {
         rules[folder] = days > 0 ? days : nil
         account.retention = rules
         updateAccount(account)
-        confirm(days > 0 ? String(localized: "Auto-delete after \(days) days") : String(localized: "Auto-delete off"))
+        confirm(days > 0 ? tr("Auto-delete after \(days) days") : tr("Auto-delete off"))
     }
 
     func send(_ draft: Draft) async throws {
         guard let account = accounts.first(where: { $0.id == draft.account }) ?? current else { return }
         let recipients = addresses(draft.to) + addresses(draft.cc)
         guard !recipients.isEmpty else {
-            throw MailError(String(localized: "No valid recipient given"))
+            throw MailError(tr("No valid recipient given"))
         }
         let data = message(account: account, draft: draft)
         let smtp = try await SMTP(account: account, password: loadPassword(for: account.id))
@@ -357,7 +358,7 @@ class Store {
                 note("Saving to sent folder failed: " + error.localizedDescription)
             }
         }
-        confirm(String(localized: "Sent from \(account.email)"))
+        confirm(tr("Sent from \(account.email)"))
     }
 
     func clearCache() {
@@ -366,7 +367,7 @@ class Store {
         }
         mails = []
         note("Cache cleared")
-        confirm(String(localized: "Cache cleared"))
+        confirm(tr("Cache cleared"))
     }
 
     func rediscover() {
@@ -374,7 +375,7 @@ class Store {
             account.folders = nil
             updateAccount(account)
         }
-        confirm(String(localized: "Rediscovering folders"))
+        confirm(tr("Rediscovering folders"))
         Task {
             await sync()
         }
@@ -463,7 +464,7 @@ class Store {
     private func announce(_ list: [Mail], _ account: Account) {
         guard !list.isEmpty else { return }
         let content = UNMutableNotificationContent()
-        content.title = list.count == 1 ? senderName(list[0].from) : String(localized: "\(mailCount(list.count)) new")
+        content.title = list.count == 1 ? senderName(list[0].from) : tr("\(mailCount(list.count)) new")
         content.subtitle = account.title
         content.body = list.count == 1 ? list[0].subject : list.prefix(5).map { senderName($0.from) }.joined(separator: ", ")
         content.sound = .default

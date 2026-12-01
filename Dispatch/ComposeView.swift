@@ -1,3 +1,4 @@
+import GlassUI
 import PhotosUI
 import SwiftUI
 import UIKit
@@ -64,7 +65,7 @@ struct ComposeView: View {
                     }
                 }
             }
-            .navigationTitle(draft.subject.isEmpty ? String(localized: "New Email") : draft.subject)
+            .navigationTitle(draft.subject.isEmpty ? tr("New Email") : draft.subject)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

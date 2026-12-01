@@ -77,7 +77,6 @@
 "Image could not be loaded" = "Bild konnte nicht geladen werden";
 "Inbox" = "Posteingang";
 "Incoming (IMAP)" = "Empfang (IMAP)";
-"Language" = "Sprache";
 "Last Fetch" = "Letzter Abruf";
 "Load Sender Icons" = "Absender-Icons laden";
 "Loading Failed" = "Laden fehlgeschlagen";
@@ -140,7 +139,6 @@
 "Subject" = "Betreff";
 "Subject: %@" = "Betreff: %@";
 "Switched to %@" = "Gewechselt zu %@";
-"Takes effect after restarting the app." = "Wird nach einem Neustart der App wirksam.";
 "Tap an image to set a custom icon. It replaces the one loaded automatically." = "Tippe auf ein Bild, um ein eigenes Icon festzulegen. Es ersetzt das automatisch geladene.";
 "To" = "An";
 "To: %@" = "An: %@";
@@ -156,5 +154,4 @@
 "Unread" = "Ungelesen";
 "Username (default: email)" = "Benutzername (Standard: E-Mail)";
 "Verified" = "Verifiziert";
-"Version" = "Version";
 "While the app is open, mail is fetched at the chosen interval. In the background, iOS checks now and then and reports new emails as notifications." = "Bei geöffneter App wird im gewählten Abstand abgerufen. Im Hintergrund prüft iOS gelegentlich selbst und meldet neue E-Mails als Mitteilung.";

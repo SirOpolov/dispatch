@@ -1,4 +1,5 @@
 import Foundation
+import GlassUI
 
 struct MailError: LocalizedError {
     let message: String
@@ -68,7 +69,7 @@ class Connection {
             return
         }
         if end {
-            throw MailError(String(localized: "Connection closed by server"))
+            throw MailError(tr("Connection closed by server"))
         }
     }
 }

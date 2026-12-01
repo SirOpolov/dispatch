@@ -1,4 +1,5 @@
 import Foundation
+import GlassUI
 
 indirect enum Token {
     case atom(String)
@@ -317,7 +318,7 @@ class IMAP {
     func body(_ uid: Int) async throws -> Data {
         let response = try await command("UID FETCH " + String(uid) + " (UID BODY.PEEK[])")
         guard let body = fetches(response).compactMap({ $0["BODY"] }).first else {
-            throw MailError(String(localized: "Email not found"))
+            throw MailError(tr("Email not found"))
         }
         return body.data
     }

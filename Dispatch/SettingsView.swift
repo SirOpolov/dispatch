@@ -5,10 +5,8 @@ import UIKit
 
 struct SettingsView: View {
     @Environment(Store.self) private var store
-    @Environment(\.dismiss) private var dismiss
     @AppStorage("interval") private var interval = 60
     @AppStorage("icons") private var loadIcons = true
-    @AppStorage("language") private var language = "en"
     @Environment(Icons.self) private var icons
     @State private var adding = false
     @State private var addingProvider = false
@@ -19,14 +17,7 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 AppearanceSection()
-                Section {
-                    Picker("Language", selection: $language) {
-                        Text(verbatim: "English").tag("en")
-                        Text(verbatim: "Deutsch").tag("de")
-                    }
-                } footer: {
-                    Text("Takes effect after restarting the app.")
-                }
+                LanguageSection()
                 Section {
                     NavigationLink {
                         RuleList(spam: false)
@@ -90,7 +81,7 @@ struct SettingsView: View {
                     }
                     .onDelete { offsets in
                         store.providers.remove(atOffsets: offsets)
-                        store.confirm(String(localized: "Removed"))
+                        store.confirm(tr("Removed"))
                     }
                     Button {
                         addingProvider = true
@@ -132,7 +123,7 @@ struct SettingsView: View {
                     Toggle("Load Sender Icons", isOn: $loadIcons)
                     Button("Clear Icon Cache") {
                         icons.clearCache()
-                        store.confirm(String(localized: "Icon cache cleared"))
+                        store.confirm(tr("Icon cache cleared"))
                     }
                     Button("Rediscover Folders") {
                         store.rediscover()
@@ -147,23 +138,17 @@ struct SettingsView: View {
                     Button("Clear Cache", role: .destructive) {
                         confirmClear = true
                     }
-                    LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")
                 } header: {
                     Text("Developer")
                 } footer: {
                     Text("While the app is open, mail is fetched at the chosen interval. In the background, iOS checks now and then and reports new emails as notifications.")
                 }
+                AboutSection()
             }
             .toast($model.toast)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") {
-                        dismiss()
-                    }
-                }
-            }
+            .doneButton()
             .sheet(isPresented: $adding) {
                 NavigationStack {
                     AccountForm()
@@ -253,7 +238,7 @@ struct RuleList: View {
             }
             store.trusted.remove(atOffsets: offsets)
         }
-        store.confirm(String(localized: "Removed"))
+        store.confirm(tr("Removed"))
     }
 }
 
@@ -286,7 +271,7 @@ struct RuleRow: View {
             if icons.custom[rule] != nil {
                 Button {
                     icons.setCustom(nil, for: rule)
-                    store.confirm(String(localized: "Custom icon removed"))
+                    store.confirm(tr("Custom icon removed"))
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(Color.secondary)
@@ -299,9 +284,9 @@ struct RuleRow: View {
             Task {
                 if let data = try? await item.loadTransferable(type: Data.self), let image = UIImage(data: data) {
                     icons.setCustom(image, for: rule)
-                    store.confirm(String(localized: "Icon saved"))
+                    store.confirm(tr("Icon saved"))
                 } else {
-                    store.toast = String(localized: "Image could not be loaded")
+                    store.toast = tr("Image could not be loaded")
                     store.failed += 1
                 }
                 self.item = nil

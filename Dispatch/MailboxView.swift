@@ -170,7 +170,7 @@ struct MailboxView: View {
                 .frame(width: 38, height: 38)
                 .background(.tint, in: Circle())
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(store.unified ? String(localized: "Unified Inbox") : store.current?.title ?? "")
+                    Text(store.unified ? tr("Unified Inbox") : store.current?.title ?? "")
                         .font(.headline)
                         .foregroundStyle(Color.primary)
                     Text(store.unified ? store.accounts.map(\.email).joined(separator: ", ") : store.current?.email ?? "")
@@ -362,7 +362,7 @@ struct MessageList: View {
                 }
             }
         }
-        .confirmationDialog(String(localized: "Delete \(mailCount(mails.filter { !$0.flagged }.count))?"), isPresented: $confirmAll, titleVisibility: .visible) {
+        .confirmationDialog(tr("Delete \(mailCount(mails.filter { !$0.flagged }.count))?"), isPresented: $confirmAll, titleVisibility: .visible) {
             Button("Delete", role: .destructive) {
                 Task {
                     await store.delete(mails.filter { !$0.flagged })
@@ -479,7 +479,7 @@ struct RetentionForm: View {
                 Text("Emails older than this, counted from when the app fetched them, move to the trash on the next fetch. In the trash they are deleted permanently. Favorites are kept.")
             }
         }
-        .navigationTitle(folder == "INBOX" ? String(localized: "Inbox") : store.current?.title(.folder(folder)) ?? folderName(folder))
+        .navigationTitle(folder == "INBOX" ? tr("Inbox") : store.current?.title(.folder(folder)) ?? folderName(folder))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
@@ -543,7 +543,7 @@ struct MailRow: View {
                         .font(.caption)
                         .foregroundStyle(Color.secondary)
                 }
-                Text(mail.subject.isEmpty ? String(localized: "(No Subject)") : mail.subject)
+                Text(mail.subject.isEmpty ? tr("(No Subject)") : mail.subject)
                     .font(.subheadline)
                     .foregroundStyle(mail.seen ? Color.secondary : Color.primary)
                     .lineLimit(2)

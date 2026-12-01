@@ -1,3 +1,4 @@
+import GlassUI
 import QuickLook
 import SwiftUI
 import WebKit
@@ -87,7 +88,7 @@ struct MessageView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(mail.subject.isEmpty ? String(localized: "(No Subject)") : mail.subject)
+            Text(mail.subject.isEmpty ? tr("(No Subject)") : mail.subject)
                 .font(.title3.bold())
                 .textSelection(.enabled)
             HStack(spacing: 10) {
@@ -104,7 +105,7 @@ struct MessageView: View {
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.tint)
             }
-            Text(String(localized: "To: \(mail.to)") + (mail.cc.isEmpty ? "" : "\nCc: " + mail.cc))
+            Text(tr("To: \(mail.to)") + (mail.cc.isEmpty ? "" : "\nCc: " + mail.cc))
                 .font(.caption)
                 .foregroundStyle(Color.secondary)
                 .lineLimit(3)
@@ -150,13 +151,13 @@ struct MessageView: View {
             Label("Mark as Unread", systemImage: "envelope.badge")
         }
         if owner?.spam != nil && mail.inbox {
-            moveButton("Mark as Spam", "xmark.bin", .spam, String(localized: "Moved to spam"))
+            moveButton("Mark as Spam", "xmark.bin", .spam, tr("Moved to spam"))
         }
         if mail.folder == owner?.spam {
-            moveButton("Not Spam", "tray.and.arrow.down", .inbox, String(localized: "Moved to inbox"))
+            moveButton("Not Spam", "tray.and.arrow.down", .inbox, tr("Moved to inbox"))
         }
         if mail.folder == owner?.trash {
-            moveButton("Restore", "tray.and.arrow.up", .inbox, String(localized: "Restored"))
+            moveButton("Restore", "tray.and.arrow.up", .inbox, tr("Restored"))
         }
         if let owner {
             MoveMenu(account: owner, current: mail.folder) { folder in
@@ -216,7 +217,7 @@ struct MessageView: View {
             try attachment.data.write(to: file)
             preview = file
         } catch {
-            store.toast = String(localized: "Attachment could not be opened")
+            store.toast = tr("Attachment could not be opened")
             store.failed += 1
         }
     }
@@ -234,7 +235,7 @@ struct MessageView: View {
             to: address(mail.from),
             cc: all ? others.joined(separator: ", ") : "",
             subject: mail.subject.lowercased().hasPrefix("re:") ? mail.subject : "Re: " + mail.subject,
-            body: "\n\n" + String(localized: "On \(mail.date.formatted(date: .numeric, time: .shortened)), \(mail.from) wrote:") + "\n" + quoted,
+            body: "\n\n" + tr("On \(mail.date.formatted(date: .numeric, time: .shortened)), \(mail.from) wrote:") + "\n" + quoted,
             reply: mail.messageID
         )
     }
@@ -243,11 +244,11 @@ struct MessageView: View {
         let lines = [
             "",
             "",
-            String(localized: "---------- Forwarded message ----------"),
-            String(localized: "From: \(mail.from)"),
-            String(localized: "Date: \(mail.date.formatted(date: .long, time: .shortened))"),
-            String(localized: "Subject: \(mail.subject)"),
-            String(localized: "To: \(mail.to)"),
+            tr("---------- Forwarded message ----------"),
+            tr("From: \(mail.from)"),
+            tr("Date: \(mail.date.formatted(date: .long, time: .shortened))"),
+            tr("Subject: \(mail.subject)"),
+            tr("To: \(mail.to)"),
             "",
             original,
         ]

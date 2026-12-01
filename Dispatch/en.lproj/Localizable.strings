@@ -77,7 +77,6 @@
 "Image could not be loaded" = "Image could not be loaded";
 "Inbox" = "Inbox";
 "Incoming (IMAP)" = "Incoming (IMAP)";
-"Language" = "Language";
 "Last Fetch" = "Last Fetch";
 "Load Sender Icons" = "Load Sender Icons";
 "Loading Failed" = "Loading Failed";
@@ -140,7 +139,6 @@
 "Subject" = "Subject";
 "Subject: %@" = "Subject: %@";
 "Switched to %@" = "Switched to %@";
-"Takes effect after restarting the app." = "Takes effect after restarting the app.";
 "Tap an image to set a custom icon. It replaces the one loaded automatically." = "Tap an image to set a custom icon. It replaces the one loaded automatically.";
 "To" = "To";
 "To: %@" = "To: %@";
@@ -156,5 +154,4 @@
 "Unread" = "Unread";
 "Username (default: email)" = "Username (default: email)";
 "Verified" = "Verified";
-"Version" = "Version";
 "While the app is open, mail is fetched at the chosen interval. In the background, iOS checks now and then and reports new emails as notifications." = "While the app is open, mail is fetched at the chosen interval. In the background, iOS checks now and then and reports new emails as notifications.";

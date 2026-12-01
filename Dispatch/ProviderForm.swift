@@ -1,3 +1,4 @@
+import GlassUI
 import SwiftUI
 
 struct ProviderForm: View {
@@ -35,7 +36,7 @@ struct ProviderForm: View {
                 Text("Ports 993 and 465 use SSL/TLS, all others STARTTLS.")
             }
         }
-        .navigationTitle(editing ? provider.name : String(localized: "Add Provider"))
+        .navigationTitle(editing ? provider.name : tr("Add Provider"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if !editing {

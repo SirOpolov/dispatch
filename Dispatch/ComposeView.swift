@@ -1,3 +1,4 @@
+import GlassMail
 import GlassUI
 import PhotosUI
 import SwiftUI
@@ -97,7 +98,7 @@ struct ComposeView: View {
                     let access = url.startAccessingSecurityScopedResource()
                     if let data = try? Data(contentsOf: url) {
                         let type = UTType(filenameExtension: url.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
-                        draft.attachments.append(Attachment(name: url.lastPathComponent, type: type, data: data))
+                        draft.attachments.append(MailAttachment(name: url.lastPathComponent, type: type, data: data))
                     }
                     if access {
                         url.stopAccessingSecurityScopedResource()
@@ -111,7 +112,7 @@ struct ComposeView: View {
                 Task {
                     for item in items {
                         if let data = try? await item.loadTransferable(type: Data.self), let jpeg = UIImage(data: data)?.jpegData(compressionQuality: 0.8) {
-                            draft.attachments.append(Attachment(name: "Photo-" + String(draft.attachments.count + 1) + ".jpg", type: "image/jpeg", data: jpeg))
+                            draft.attachments.append(MailAttachment(name: "Photo-" + String(draft.attachments.count + 1) + ".jpg", type: "image/jpeg", data: jpeg))
                         }
                     }
                 }

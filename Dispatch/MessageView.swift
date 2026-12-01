@@ -1,3 +1,4 @@
+import GlassMail
 import GlassUI
 import QuickLook
 import SwiftUI
@@ -209,7 +210,7 @@ struct MessageView: View {
         }
     }
 
-    private func open(_ attachment: Attachment) {
+    private func open(_ attachment: MailAttachment) {
         let folder = FileManager.default.temporaryDirectory.appending(path: attachment.id.uuidString)
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let file = folder.appending(path: attachment.name.replacingOccurrences(of: "/", with: "_"))

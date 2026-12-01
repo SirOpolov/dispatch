@@ -1,5 +1,6 @@
 import BackgroundTasks
 import Foundation
+import GlassMail
 import GlassUI
 import Observation
 import UserNotifications
@@ -134,7 +135,7 @@ class Store {
             throw MailError("IMAP: " + error.localizedDescription)
         }
         do {
-            let smtp = try await SMTP(account: account, password: password)
+            let smtp = try await SMTP(host: account.smtpHost, port: account.smtpPort, login: account.login, password: password)
             smtp.close()
         } catch {
             throw MailError("SMTP: " + error.localizedDescription)
@@ -340,15 +341,15 @@ class Store {
 
     func send(_ draft: Draft) async throws {
         guard let account = accounts.first(where: { $0.id == draft.account }) ?? current else { return }
-        let recipients = addresses(draft.to) + addresses(draft.cc)
-        guard !recipients.isEmpty else {
+        let mail = outgoing(account: account, draft: draft)
+        guard !mail.recipients.isEmpty else {
             throw MailError(tr("No valid recipient given"))
         }
-        let data = message(account: account, draft: draft)
-        let smtp = try await SMTP(account: account, password: loadPassword(for: account.id))
+        let data = mimeMessage(mail)
+        let smtp = try await SMTP(host: account.smtpHost, port: account.smtpPort, login: account.login, password: loadPassword(for: account.id))
         defer { smtp.close() }
-        try await smtp.deliver(from: account.email, to: recipients, message: data)
-        note("Sent to " + recipients.joined(separator: ", "))
+        try await smtp.deliver(from: account.email, to: mail.recipients, message: data)
+        note("Sent to " + mail.recipients.joined(separator: ", "))
         if let sent = account.sent {
             do {
                 try await withIMAP(account) { imap in

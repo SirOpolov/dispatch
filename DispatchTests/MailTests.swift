@@ -1,5 +1,6 @@
 import XCTest
 @testable import DispatchMail
+import GlassMail
 
 final class MailTests: XCTestCase {
     func testEncodedWords() {
@@ -78,11 +79,20 @@ final class MailTests: XCTestCase {
     func testOutgoingMessage() {
         var account = Account()
         account.email = "ich@web.de"
-        let draft = Draft(to: "Max <max@web.de>", subject: "Grüße", body: "Hallo", attachments: [Attachment(name: "a.txt", type: "text/plain", data: Data("x".utf8))])
-        let content = parseMail(message(account: account, draft: draft))
+        account.name = "Jürgen Müller"
+        let attachment = MailAttachment(name: "a.txt", type: "text/plain", data: Data("x".utf8))
+        let draft = Draft(to: "Max <max@web.de>; kein", cc: "b@c.de", subject: "Grüße", body: "Hallo", attachments: [attachment], reply: "<1@web.de>")
+        let mail = outgoing(account: account, draft: draft)
+        XCTAssertEqual(mail.to, ["max@web.de"])
+        XCTAssertEqual(mail.recipients, ["max@web.de", "b@c.de"])
+        let data = mimeMessage(mail)
+        let headers = parseHeaders(data)
+        XCTAssertEqual(decodeWords(headers["from"] ?? ""), "Jürgen Müller <ich@web.de>")
+        XCTAssertEqual(decodeWords(headers["subject"] ?? ""), "Grüße")
+        XCTAssertEqual(headers["in-reply-to"], "<1@web.de>")
+        let content = parseMail(data)
         XCTAssertEqual(content.text, "Hallo")
         XCTAssertEqual(content.attachments.map(\.name), ["a.txt"])
-        XCTAssertEqual(addresses("Max <max@web.de>, b@c.de; kein"), ["max@web.de", "b@c.de"])
     }
 
     func testSenderRules() {

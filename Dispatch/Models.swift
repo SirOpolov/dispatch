@@ -1,4 +1,5 @@
 import Foundation
+import GlassMail
 import GlassUI
 import Security
 
@@ -148,13 +149,6 @@ func matches(_ rule: String, _ from: String) -> Bool {
     return sender == pattern
 }
 
-struct Attachment: Identifiable {
-    let id = UUID()
-    let name: String
-    let type: String
-    let data: Data
-}
-
 struct Draft: Identifiable {
     let id = UUID()
     var account: UUID?
@@ -162,8 +156,14 @@ struct Draft: Identifiable {
     var cc = ""
     var subject = ""
     var body = ""
-    var attachments: [Attachment] = []
+    var attachments: [MailAttachment] = []
     var reply = ""
+}
+
+/// The mail `account` sends for `draft`: sender name and address, the typed recipients, subject, text, attachments
+/// and the message id it answers.
+func outgoing(account: Account, draft: Draft) -> OutgoingMail {
+    OutgoingMail(from: account.email, name: account.name, to: addresses(draft.to), cc: addresses(draft.cc), subject: draft.subject, body: draft.body, attachments: draft.attachments, inReplyTo: draft.reply)
 }
 
 func folderName(_ name: String) -> String {

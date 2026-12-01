@@ -1,3 +1,4 @@
+import GlassUI
 import PhotosUI
 import SwiftUI
 import UIKit
@@ -5,28 +6,19 @@ import UIKit
 struct SettingsView: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @AppStorage("theme") private var theme = 0
     @AppStorage("interval") private var interval = 60
-    @AppStorage("accent") private var accent = ""
     @AppStorage("icons") private var loadIcons = true
     @AppStorage("language") private var language = "en"
     @Environment(Icons.self) private var icons
     @State private var adding = false
     @State private var addingProvider = false
-    private let swatches = ["", "#007AFF", "#5856D6", "#AF52DE", "#FF2D55", "#FF3B30", "#34C759", "#30B0C7"]
     @State private var confirmClear = false
 
     var body: some View {
+        @Bindable var model = store
         NavigationStack {
             Form {
-                Section("Appearance") {
-                    Picker("Theme", selection: $theme) {
-                        Text("Auto").tag(0)
-                        Text("Light").tag(1)
-                        Text("Dark").tag(2)
-                    }
-                    .pickerStyle(.segmented)
-                }
+                AppearanceSection()
                 Section {
                     Picker("Language", selection: $language) {
                         Text(verbatim: "English").tag("en")
@@ -34,45 +26,6 @@ struct SettingsView: View {
                     }
                 } footer: {
                     Text("Takes effect after restarting the app.")
-                }
-                Section {
-                    HStack(spacing: 10) {
-                        ForEach(swatches, id: \.self) { hex in
-                            Button {
-                                accent = hex
-                                store.confirm(String(localized: "Accent color changed"))
-                            } label: {
-                                Circle()
-                                    .fill(hex.isEmpty ? defaultAccent : themeColor(hex))
-                                    .frame(width: 28, height: 28)
-                                    .overlay {
-                                        if accent == hex {
-                                            Image(systemName: "checkmark")
-                                                .font(.caption.bold())
-                                                .foregroundStyle(.white)
-                                        }
-                                    }
-                            }
-                            .buttonStyle(.borderless)
-                        }
-                    }
-                    ColorPicker("Custom Color", selection: Binding(get: { themeColor(accent) }, set: { accent = hexString($0) }), supportsOpacity: false)
-                    HStack {
-                        Text("Hex")
-                        TextField("#RRGGBB", text: $accent)
-                            .textInputAutocapitalization(.characters)
-                            .autocorrectionDisabled()
-                            .font(.body.monospaced())
-                            .multilineTextAlignment(.trailing)
-                    }
-                    if !accent.isEmpty {
-                        Button("Restore Default Color") {
-                            accent = ""
-                            store.confirm(String(localized: "Default color restored"))
-                        }
-                    }
-                } header: {
-                    Text("Accent Color")
                 }
                 Section {
                     NavigationLink {
@@ -201,9 +154,7 @@ struct SettingsView: View {
                     Text("While the app is open, mail is fetched at the chosen interval. In the background, iOS checks now and then and reports new emails as notifications.")
                 }
             }
-            .overlay(alignment: .bottom) {
-                Toast()
-            }
+            .toast($model.toast)
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -242,6 +193,7 @@ struct RuleList: View {
     @State private var entry = ""
 
     var body: some View {
+        @Bindable var model = store
         List {
             Section {
                 HStack {
@@ -271,9 +223,7 @@ struct RuleList: View {
                 }
             }
         }
-        .overlay(alignment: .bottom) {
-            Toast()
-        }
+        .toast($model.toast)
         .navigationTitle(spam ? LocalizedStringKey("Spam Senders") : "Trusted")
         .navigationBarTitleDisplayMode(.inline)
     }

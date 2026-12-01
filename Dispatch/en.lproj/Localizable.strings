@@ -13,8 +13,6 @@
 "15 Minutes" = "15 Minutes";
 "30 Seconds" = "30 Seconds";
 "5 Minutes" = "5 Minutes";
-"Accent Color" = "Accent Color";
-"Accent color changed" = "Accent color changed";
 "Account removed" = "Account removed";
 "Account" = "Account";
 "Account: %@" = "Account: %@";
@@ -25,13 +23,11 @@
 "Added to favorites" = "Added to favorites";
 "All Emails" = "All Emails";
 "All" = "All";
-"Appearance" = "Appearance";
 "Attach File" = "Attach File";
 "Attach Photo" = "Attach Photo";
 "Attachment could not be opened" = "Attachment could not be opened";
 "Attachment" = "Attachment";
 "Attachments" = "Attachments";
-"Auto" = "Auto";
 "Auto-Delete" = "Auto-Delete";
 "Auto-Delete…" = "Auto-Delete…";
 "Auto-delete after %lld days" = "Auto-delete after %lld days";
@@ -50,13 +46,10 @@
 "Connect" = "Connect";
 "Connected to %@" = "Connected to %@";
 "Connection closed by server" = "Connection closed by server";
-"Custom Color" = "Custom Color";
 "Custom Icon" = "Custom Icon";
 "Custom icon removed" = "Custom icon removed";
-"Dark" = "Dark";
 "Date: %@" = "Date: %@";
 "Days" = "Days";
-"Default color restored" = "Default color restored";
 "Delete %@?" = "Delete %@?";
 "Delete All" = "Delete All";
 "Delete Permanently" = "Delete Permanently";
@@ -86,7 +79,6 @@
 "Incoming (IMAP)" = "Incoming (IMAP)";
 "Language" = "Language";
 "Last Fetch" = "Last Fetch";
-"Light" = "Light";
 "Load Sender Icons" = "Load Sender Icons";
 "Loading Failed" = "Loading Failed";
 "Log" = "Log";
@@ -125,7 +117,6 @@
 "Removed" = "Removed";
 "Reply All" = "Reply All";
 "Reply" = "Reply";
-"Restore Default Color" = "Restore Default Color";
 "Restore" = "Restore";
 "Restored" = "Restored";
 "Save as Provider" = "Save as Provider";
@@ -151,7 +142,6 @@
 "Switched to %@" = "Switched to %@";
 "Takes effect after restarting the app." = "Takes effect after restarting the app.";
 "Tap an image to set a custom icon. It replaces the one loaded automatically." = "Tap an image to set a custom icon. It replaces the one loaded automatically.";
-"Theme" = "Theme";
 "To" = "To";
 "To: %@" = "To: %@";
 "Total Folders" = "Total Folders";

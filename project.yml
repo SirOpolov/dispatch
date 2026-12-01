@@ -10,12 +10,21 @@ settings:
     MARKETING_VERSION: "1.2"
     CURRENT_PROJECT_VERSION: "1"
     GENERATE_INFOPLIST_FILE: "YES"
+packages:
+  GlassSkeleton:
+    url: https://github.com/SirOpolov/glass-skeleton
+    from: 0.1.0
 targets:
   Dispatch:
     type: application
     platform: iOS
     sources:
       - Dispatch
+    dependencies:
+      - package: GlassSkeleton
+        product: GlassUI
+      - package: GlassSkeleton
+        product: GlassMail
     info:
       path: Dispatch/Info.plist
       properties:

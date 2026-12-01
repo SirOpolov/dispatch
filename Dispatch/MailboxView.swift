@@ -1,3 +1,4 @@
+import GlassUI
 import SwiftUI
 
 struct MailboxView: View {
@@ -205,7 +206,7 @@ struct MailboxView: View {
 
 struct MessageList: View {
     @Environment(Store.self) private var store
-    @AppStorage("accent") private var accent = ""
+    @AppStorage(accentKey) private var accent = ""
     let filter: Filter
     @Binding var selected: String?
     let home: () -> Void
@@ -258,7 +259,7 @@ struct MessageList: View {
                         } label: {
                             Label(mail.seen ? LocalizedStringKey("Unread") : "Read", systemImage: mail.seen ? "envelope.badge" : "envelope.open")
                         }
-                        .tint(themeColor(accent))
+                        .tint(resolvedAccent(brand, stored: accent).color)
                         Button {
                             Task {
                                 await store.setFlagged([mail], !mail.flagged)

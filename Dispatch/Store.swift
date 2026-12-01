@@ -25,7 +25,6 @@ class Store {
     var log: [String] = []
     var lastSync: Date?
     var toast: String?
-    var done = 0
     var failed = 0
     var trusted: [String] = UserDefaults.standard.stringArray(forKey: "trusted") ?? [] {
         didSet {
@@ -107,7 +106,6 @@ class Store {
 
     func confirm(_ text: String) {
         toast = text
-        done += 1
     }
 
     func select(_ account: Account?) {

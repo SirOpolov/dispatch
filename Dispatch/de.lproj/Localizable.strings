@@ -13,8 +13,6 @@
 "15 Minutes" = "15 Minuten";
 "30 Seconds" = "30 Sekunden";
 "5 Minutes" = "5 Minuten";
-"Accent Color" = "Akzentfarbe";
-"Accent color changed" = "Akzentfarbe geändert";
 "Account removed" = "Konto entfernt";
 "Account" = "Konto";
 "Account: %@" = "Konto: %@";
@@ -25,13 +23,11 @@
 "Added to favorites" = "Zu Favoriten hinzugefügt";
 "All Emails" = "Alle E-Mails";
 "All" = "Alle";
-"Appearance" = "Darstellung";
 "Attach File" = "Datei anhängen";
 "Attach Photo" = "Foto anhängen";
 "Attachment could not be opened" = "Anhang konnte nicht geöffnet werden";
 "Attachment" = "Anhang";
 "Attachments" = "Anhänge";
-"Auto" = "Auto";
 "Auto-Delete" = "Automatisch löschen";
 "Auto-Delete…" = "Automatisch löschen…";
 "Auto-delete after %lld days" = "Automatisch löschen nach %lld Tagen";
@@ -50,13 +46,10 @@
 "Connect" = "Verbinden";
 "Connected to %@" = "Verbunden mit %@";
 "Connection closed by server" = "Verbindung vom Server getrennt";
-"Custom Color" = "Eigene Farbe";
 "Custom Icon" = "Eigenes Icon";
 "Custom icon removed" = "Eigenes Icon entfernt";
-"Dark" = "Dunkel";
 "Date: %@" = "Datum: %@";
 "Days" = "Tage";
-"Default color restored" = "Standardfarbe wiederhergestellt";
 "Delete %@?" = "%@ löschen?";
 "Delete All" = "Alle löschen";
 "Delete Permanently" = "Endgültig löschen";
@@ -86,7 +79,6 @@
 "Incoming (IMAP)" = "Empfang (IMAP)";
 "Language" = "Sprache";
 "Last Fetch" = "Letzter Abruf";
-"Light" = "Hell";
 "Load Sender Icons" = "Absender-Icons laden";
 "Loading Failed" = "Laden fehlgeschlagen";
 "Log" = "Protokoll";
@@ -125,7 +117,6 @@
 "Removed" = "Entfernt";
 "Reply All" = "Allen antworten";
 "Reply" = "Antworten";
-"Restore Default Color" = "Standardfarbe wiederherstellen";
 "Restore" = "Wiederherstellen";
 "Restored" = "Wiederhergestellt";
 "Save as Provider" = "Als Anbieter speichern";
@@ -151,7 +142,6 @@
 "Switched to %@" = "Gewechselt zu %@";
 "Takes effect after restarting the app." = "Wird nach einem Neustart der App wirksam.";
 "Tap an image to set a custom icon. It replaces the one loaded automatically." = "Tippe auf ein Bild, um ein eigenes Icon festzulegen. Es ersetzt das automatisch geladene.";
-"Theme" = "Erscheinungsbild";
 "To" = "An";
 "To: %@" = "An: %@";
 "Total Folders" = "Ordner gesamt";

@@ -18,7 +18,7 @@
 
 ---
 
-A small, fast mail client for iOS 26 built with SwiftUI and Liquid Glass. No account, no cloud, no third-party libraries. Your mail goes straight from your provider to your phone.
+A small, fast mail client for iOS 26 built with SwiftUI and Liquid Glass. No account, no cloud, no third-party libraries: built on my own [glass-skeleton](https://github.com/SirOpolov/glass-skeleton). Your mail goes straight from your provider to your phone.
 
 - **One profile per address.** Switch accounts at the top of the sidebar.
 - **Unified Inbox.** One shared profile that shows the emails of all accounts, with search across all of them.
@@ -33,8 +33,9 @@ A small, fast mail client for iOS 26 built with SwiftUI and Liquid Glass. No acc
 - **Sender rules.** Trusted senders land in "Verified" with HTML on, spam senders go to spam automatically. Press and hold an email to set them.
 - **Sender icons.** Loaded from the sender's domain, letter placeholder otherwise, custom icons for trusted senders.
 - **Own providers.** Save server presets (Strato and WEB.DE are included), add your own, remove any of them.
-- **English and German.** Switch the language in settings.
-- **Yours.** Light, dark or automatic, any accent colour. Passwords live in the keychain with AutoFill from password managers.
+- **English and German.** Switch the language in settings, every text changes at once, no restart.
+- **Forms that keep your input.** A hide keyboard button above every keyboard, wrong servers, ports or addresses are explained, a changed form or draft does not close on a swipe.
+- **Yours.** Light, dark or automatic, text size, any accent colour. Passwords live in the keychain with AutoFill from password managers.
 
 ## Servers
 

@@ -9,6 +9,8 @@ struct ComposeView: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
     @State private var draft: Draft
+    @State private var original: Draft
+    @State private var discarding = false
     @State private var sending = false
     @State private var importing = false
     @State private var photos: [PhotosPickerItem] = []
@@ -16,6 +18,7 @@ struct ComposeView: View {
 
     init(draft: Draft = Draft()) {
         _draft = State(initialValue: draft)
+        _original = State(initialValue: draft)
     }
 
     var body: some View {
@@ -70,8 +73,18 @@ struct ComposeView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel", role: .cancel) {
-                        dismiss()
+                    Button(glassText("Cancel")) {
+                        if draft != original {
+                            discarding = true
+                        } else {
+                            dismiss()
+                        }
+                    }
+                    .confirmationDialog(glassText("Discard your changes?"), isPresented: $discarding, titleVisibility: .visible) {
+                        Button(glassText("Discard Changes"), role: .destructive) {
+                            dismiss()
+                        }
+                        Button(glassText("Keep Editing"), role: .cancel) {}
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -87,9 +100,13 @@ struct ComposeView: View {
                     }
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
+            .keyboardDismiss()
+            .interactiveDismissDisabled(draft != original)
             .onAppear {
                 if draft.account == nil {
                     draft.account = store.current?.id
+                    original.account = draft.account
                 }
             }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in

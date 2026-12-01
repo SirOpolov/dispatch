@@ -148,7 +148,7 @@ func matches(_ rule: String, _ from: String) -> Bool {
     return sender == pattern
 }
 
-struct Draft: Identifiable {
+struct Draft: Identifiable, Hashable {
     let id = UUID()
     var account: UUID?
     var to = ""
@@ -163,6 +163,49 @@ struct Draft: Identifiable {
 /// and the message id it answers.
 func outgoing(account: Account, draft: Draft) -> OutgoingMail {
     OutgoingMail(from: account.email, name: account.name, to: addresses(draft.to), cc: addresses(draft.cc), subject: draft.subject, body: draft.body, attachments: draft.attachments, inReplyTo: draft.reply)
+}
+
+/// Why the servers and ports of an account or provider cannot be used, empty when they can.
+func serverErrors(imapHost: String, imapPort: Int, smtpHost: String, smtpPort: Int) -> [String] {
+    let isHost = { (host: String) in !isBlank(host) && !host.contains(" ") }
+    var errors: [String] = []
+    if !isHost(imapHost) {
+        errors.append(tr("Enter the IMAP server, like imap.example.com."))
+    }
+    if !(1...65535).contains(imapPort) {
+        errors.append(tr("Enter an IMAP port from 1 to 65535."))
+    }
+    if !isHost(smtpHost) {
+        errors.append(tr("Enter the SMTP server, like smtp.example.com."))
+    }
+    if !(1...65535).contains(smtpPort) {
+        errors.append(tr("Enter an SMTP port from 1 to 65535."))
+    }
+    return errors
+}
+
+/// Why an account cannot be connected, empty when it can. A new account needs a password.
+func accountErrors(_ account: Account, password: String, editing: Bool) -> [String] {
+    let email = account.email.trimmingCharacters(in: .whitespaces)
+    let parts = email.split(separator: "@", omittingEmptySubsequences: false)
+    var errors: [String] = []
+    if parts.count != 2 || parts[0].isEmpty || !parts[1].contains(".") || email.contains(" ") {
+        errors.append(tr("Enter a valid email address."))
+    }
+    if !editing && password.isEmpty {
+        errors.append(tr("Enter the password."))
+    }
+    return errors + serverErrors(imapHost: account.imapHost, imapPort: account.imapPort, smtpHost: account.smtpHost, smtpPort: account.smtpPort)
+}
+
+/// Why a provider cannot be saved, empty when it can.
+func providerErrors(_ provider: Provider) -> [String] {
+    (isBlank(provider.name) ? [tr("Enter a name.")] : []) + serverErrors(imapHost: provider.imapHost, imapPort: provider.imapPort, smtpHost: provider.smtpHost, smtpPort: provider.smtpPort)
+}
+
+/// Why a number of days for auto-delete cannot be used, empty when it can.
+func retentionErrors(_ days: Int) -> [String] {
+    (1...3650).contains(days) ? [] : [tr("Enter 1 to 3650 days.")]
 }
 
 /// The Keychain of Dispatch, with the password of every account under its id.

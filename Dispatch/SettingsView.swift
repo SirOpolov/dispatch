@@ -10,6 +10,7 @@ struct SettingsView: View {
     @Environment(Icons.self) private var icons
     @State private var adding = false
     @State private var addingProvider = false
+    @State private var editingProvider: Provider?
     @State private var confirmClear = false
 
     var body: some View {
@@ -68,11 +69,12 @@ struct SettingsView: View {
                 }
                 Section {
                     ForEach(store.providers) { provider in
-                        NavigationLink {
-                            ProviderForm(provider: provider)
+                        Button {
+                            editingProvider = provider
                         } label: {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(provider.name)
+                                    .foregroundStyle(Color.primary)
                                 Text(provider.imapHost + " · " + provider.smtpHost)
                                     .font(.caption)
                                     .foregroundStyle(Color.secondary)
@@ -155,9 +157,10 @@ struct SettingsView: View {
                 }
             }
             .sheet(isPresented: $addingProvider) {
-                NavigationStack {
-                    ProviderForm()
-                }
+                ProviderForm()
+            }
+            .sheet(item: $editingProvider) { provider in
+                ProviderForm(provider: provider)
             }
             .confirmationDialog("Clear the local cache of this account?", isPresented: $confirmClear, titleVisibility: .visible) {
                 Button("Clear", role: .destructive) {

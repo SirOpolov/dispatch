@@ -3,17 +3,22 @@ import SwiftUI
 
 struct ProviderForm: View {
     @Environment(Store.self) private var store
-    @Environment(\.dismiss) private var dismiss
     @State private var provider: Provider
+    private let original: Provider
     private let editing: Bool
 
     init(provider: Provider? = nil) {
-        _provider = State(initialValue: provider ?? Provider())
+        let value = provider ?? Provider()
+        _provider = State(initialValue: value)
+        original = value
         editing = provider != nil
     }
 
     var body: some View {
-        Form {
+        let errors = providerErrors(provider)
+        FormSheet(editing ? "Edit Provider" : "Add Provider", isDirty: provider != original, errors: errors) {
+            store.save(provider)
+        } content: {
             Section {
                 TextField("Name", text: $provider.name)
             }
@@ -21,37 +26,20 @@ struct ProviderForm: View {
                 TextField("Server", text: $provider.imapHost)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                TextField("Port", value: $provider.imapPort, format: .number.grouping(.never))
-                    .keyboardType(.numberPad)
+                ValueField("Port", text: numberText($provider.imapPort), keyboard: .numberPad)
             }
             Section {
                 TextField("Server", text: $provider.smtpHost)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                TextField("Port", value: $provider.smtpPort, format: .number.grouping(.never))
-                    .keyboardType(.numberPad)
+                ValueField("Port", text: numberText($provider.smtpPort), keyboard: .numberPad)
             } header: {
                 Text("Outgoing (SMTP)")
             } footer: {
-                Text("Ports 993 and 465 use SSL/TLS, all others STARTTLS.")
-            }
-        }
-        .navigationTitle(editing ? provider.name : tr("Add Provider"))
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            if !editing {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel", role: .cancel) {
-                        dismiss()
-                    }
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Ports 993 and 465 use SSL/TLS, all others STARTTLS.")
+                    ErrorText(errors)
                 }
-            }
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Save") {
-                    store.save(provider)
-                    dismiss()
-                }
-                .disabled(provider.name.isEmpty || provider.imapHost.isEmpty || provider.smtpHost.isEmpty)
             }
         }
     }

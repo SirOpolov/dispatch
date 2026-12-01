@@ -34,7 +34,6 @@
 "Automatic Icon" = "Automatic Icon";
 "Cache cleared" = "Cache cleared";
 "Cached Emails" = "Cached Emails";
-"Cancel" = "Cancel";
 "Cc" = "Cc";
 "Choose a Folder" = "Choose a Folder";
 "Clear Cache" = "Clear Cache";
@@ -55,8 +54,17 @@
 "Developer" = "Developer";
 "Domain Is Spam (%@)" = "Domain Is Spam (%@)";
 "Done" = "Done";
+"Edit Provider" = "Edit Provider";
 "Email" = "Email";
 "Emails older than this, counted from when the app fetched them, move to the trash on the next fetch. In the trash they are deleted permanently. Favorites are kept." = "Emails older than this, counted from when the app fetched them, move to the trash on the next fetch. In the trash they are deleted permanently. Favorites are kept.";
+"Enter 1 to 3650 days." = "Enter 1 to 3650 days.";
+"Enter a name." = "Enter a name.";
+"Enter a valid email address." = "Enter a valid email address.";
+"Enter an IMAP port from 1 to 65535." = "Enter an IMAP port from 1 to 65535.";
+"Enter an SMTP port from 1 to 65535." = "Enter an SMTP port from 1 to 65535.";
+"Enter the IMAP server, like imap.example.com." = "Enter the IMAP server, like imap.example.com.";
+"Enter the SMTP server, like smtp.example.com." = "Enter the SMTP server, like smtp.example.com.";
+"Enter the password." = "Enter the password.";
 "Favorite" = "Favorite";
 "Favorites are kept. Emails in the trash are deleted permanently." = "Favorites are kept. Emails in the trash are deleted permanently.";
 "Favorites" = "Favorites";
@@ -116,7 +124,6 @@
 "Restore" = "Restore";
 "Restored" = "Restored";
 "Save as Provider" = "Save as Provider";
-"Save" = "Save";
 "Search All Accounts" = "Search All Accounts";
 "Search" = "Search";
 "Select" = "Select";

@@ -34,7 +34,6 @@
 "Automatic Icon" = "Automatisches Icon";
 "Cache cleared" = "Cache geleert";
 "Cached Emails" = "E-Mails im Cache";
-"Cancel" = "Abbrechen";
 "Cc" = "Cc";
 "Choose a Folder" = "Ordner wählen";
 "Clear Cache" = "Cache leeren";
@@ -55,8 +54,17 @@
 "Developer" = "Entwickler";
 "Domain Is Spam (%@)" = "Domain ist Spam (%@)";
 "Done" = "Fertig";
+"Edit Provider" = "Anbieter bearbeiten";
 "Email" = "E-Mail";
 "Emails older than this, counted from when the app fetched them, move to the trash on the next fetch. In the trash they are deleted permanently. Favorites are kept." = "Ältere E-Mails, gezählt ab dem Abruf durch die App, wandern beim nächsten Abruf in den Papierkorb. Im Papierkorb werden sie endgültig gelöscht. Favoriten bleiben erhalten.";
+"Enter 1 to 3650 days." = "Gib 1 bis 3650 Tage ein.";
+"Enter a name." = "Gib einen Namen ein.";
+"Enter a valid email address." = "Gib eine gültige E-Mail-Adresse ein.";
+"Enter an IMAP port from 1 to 65535." = "Gib einen IMAP-Port von 1 bis 65535 ein.";
+"Enter an SMTP port from 1 to 65535." = "Gib einen SMTP-Port von 1 bis 65535 ein.";
+"Enter the IMAP server, like imap.example.com." = "Gib den IMAP-Server ein, zum Beispiel imap.example.com.";
+"Enter the SMTP server, like smtp.example.com." = "Gib den SMTP-Server ein, zum Beispiel smtp.example.com.";
+"Enter the password." = "Gib das Passwort ein.";
 "Favorite" = "Favorit";
 "Favorites are kept. Emails in the trash are deleted permanently." = "Favoriten bleiben erhalten. Im Papierkorb wird endgültig gelöscht.";
 "Favorites" = "Favoriten";
@@ -116,7 +124,6 @@
 "Restore" = "Wiederherstellen";
 "Restored" = "Wiederhergestellt";
 "Save as Provider" = "Als Anbieter speichern";
-"Save" = "Speichern";
 "Search All Accounts" = "In allen Konten suchen";
 "Search" = "Suchen";
 "Select" = "Auswählen";

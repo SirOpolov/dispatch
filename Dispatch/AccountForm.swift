@@ -1,6 +1,11 @@
 import GlassUI
 import SwiftUI
 
+/// A number as text for a `ValueField`, empty for 0 and digits only.
+func numberText(_ number: Binding<Int>) -> Binding<String> {
+    Binding(get: { number.wrappedValue == 0 ? "" : String(number.wrappedValue) }, set: { number.wrappedValue = Int($0.filter(\.isNumber)) ?? 0 })
+}
+
 struct AccountForm: View {
     @Environment(Store.self) private var store
     @Environment(\.dismiss) private var dismiss
@@ -8,14 +13,20 @@ struct AccountForm: View {
     @State private var password = ""
     @State private var connecting = false
     @State private var failure: String?
+    @State private var discarding = false
+    private let original: Account
     private let editing: Bool
 
     init(account: Account? = nil) {
-        _account = State(initialValue: account ?? Account())
+        let value = account ?? Account()
+        _account = State(initialValue: value)
+        original = value
         editing = account != nil
     }
 
     var body: some View {
+        let errors = accountErrors(account, password: password, editing: editing)
+        let dirty = account != original || !password.isEmpty
         Form {
             Section("Account") {
                 TextField("Name", text: $account.name)
@@ -45,22 +56,23 @@ struct AccountForm: View {
                 TextField("Server", text: $account.imapHost)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                TextField("Port", value: $account.imapPort, format: .number.grouping(.never))
-                    .keyboardType(.numberPad)
+                ValueField("Port", text: numberText($account.imapPort), keyboard: .numberPad)
             }
             Section {
                 TextField("Server", text: $account.smtpHost)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
-                TextField("Port", value: $account.smtpPort, format: .number.grouping(.never))
-                    .keyboardType(.numberPad)
+                ValueField("Port", text: numberText($account.smtpPort), keyboard: .numberPad)
                 TextField("Username (default: email)", text: $account.user)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
             } header: {
                 Text("Outgoing (SMTP)")
             } footer: {
-                Text("Ports 993 and 465 use SSL/TLS, all others STARTTLS.")
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Ports 993 and 465 use SSL/TLS, all others STARTTLS.")
+                    ErrorText(errors)
+                }
             }
             if let failure {
                 Section {
@@ -71,17 +83,32 @@ struct AccountForm: View {
                 }
             }
         }
+        .glassBackground()
+        .scrollDismissesKeyboard(.interactively)
+        .keyboardDismiss()
+        .interactiveDismissDisabled(dirty)
         .sensoryFeedback(.selection, trigger: account.imapHost)
         .sensoryFeedback(.error, trigger: failure) { _, new in
             new != nil
         }
         .navigationTitle(editing ? account.title : tr("Add Account"))
         .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(editing && dirty)
         .toolbar {
-            if !editing {
+            if !editing || dirty {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel", role: .cancel) {
-                        dismiss()
+                    Button(glassText("Cancel")) {
+                        if dirty {
+                            discarding = true
+                        } else {
+                            dismiss()
+                        }
+                    }
+                    .confirmationDialog(glassText("Discard your changes?"), isPresented: $discarding, titleVisibility: .visible) {
+                        Button(glassText("Discard Changes"), role: .destructive) {
+                            dismiss()
+                        }
+                        Button(glassText("Keep Editing"), role: .cancel) {}
                     }
                 }
             }
@@ -92,7 +119,7 @@ struct AccountForm: View {
                     Button("Connect") {
                         connect()
                     }
-                    .disabled(account.email.isEmpty || account.imapHost.isEmpty || account.smtpHost.isEmpty || (password.isEmpty && !editing))
+                    .disabled(!errors.isEmpty)
                 }
             }
         }

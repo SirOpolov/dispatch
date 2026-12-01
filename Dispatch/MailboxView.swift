@@ -373,9 +373,7 @@ struct MessageList: View {
             Text("Favorites are kept. Emails in the trash are deleted permanently.")
         }
         .sheet(isPresented: $retaining) {
-            NavigationStack {
-                RetentionForm(folder: retentionFolder ?? "INBOX")
-            }
+            RetentionForm(folder: retentionFolder ?? "INBOX", saved: store.current?.retention?[retentionFolder ?? "INBOX"])
         }
         .onChange(of: filter) {
             editing = false
@@ -457,48 +455,37 @@ struct MoveMenu: View {
 
 struct RetentionForm: View {
     @Environment(Store.self) private var store
-    @Environment(\.dismiss) private var dismiss
     let folder: String
-    @State private var enabled = false
-    @State private var days = 30
+    private let saved: Int?
+    @State private var enabled: Bool
+    @State private var days: Int
+
+    init(folder: String, saved: Int?) {
+        self.folder = folder
+        self.saved = saved
+        _enabled = State(initialValue: saved != nil)
+        _days = State(initialValue: saved ?? 30)
+    }
 
     var body: some View {
-        Form {
+        let errors = enabled ? retentionErrors(days) : []
+        FormSheet("Auto-Delete", isDirty: enabled != (saved != nil) || (enabled && days != saved), errors: errors) {
+            store.setRetention(enabled ? days : 0, for: folder)
+        } content: {
             Section {
                 Toggle("Auto-Delete", isOn: $enabled)
                 if enabled {
                     Stepper(value: $days, in: 1...3650) {
-                        HStack {
-                            Text("Days")
-                            TextField("Days", value: $days, format: .number.grouping(.never))
-                                .keyboardType(.numberPad)
-                                .multilineTextAlignment(.trailing)
-                        }
+                        ValueField("Days", text: numberText($days), keyboard: .numberPad)
                     }
                 }
+            } header: {
+                Text(folder == "INBOX" ? tr("Inbox") : store.current?.title(.folder(folder)) ?? folderName(folder))
             } footer: {
-                Text("Emails older than this, counted from when the app fetched them, move to the trash on the next fetch. In the trash they are deleted permanently. Favorites are kept.")
-            }
-        }
-        .navigationTitle(folder == "INBOX" ? tr("Inbox") : store.current?.title(.folder(folder)) ?? folderName(folder))
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel", role: .cancel) {
-                    dismiss()
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Emails older than this, counted from when the app fetched them, move to the trash on the next fetch. In the trash they are deleted permanently. Favorites are kept.")
+                    ErrorText(errors)
                 }
-            }
-            ToolbarItem(placement: .confirmationAction) {
-                Button("Save") {
-                    store.setRetention(enabled ? min(max(days, 1), 3650) : 0, for: folder)
-                    dismiss()
-                }
-            }
-        }
-        .onAppear {
-            if let saved = store.current?.retention?[folder] {
-                enabled = true
-                days = saved
             }
         }
     }

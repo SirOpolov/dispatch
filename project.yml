@@ -13,7 +13,7 @@ settings:
 packages:
   GlassSkeleton:
     url: https://github.com/SirOpolov/glass-skeleton
-    from: 0.2.0
+    from: 0.3.0
 targets:
   Dispatch:
     type: application

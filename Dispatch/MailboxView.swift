@@ -330,6 +330,15 @@ struct MessageList: View {
                     } label: {
                         Image(systemName: "ellipsis")
                     }
+                    .confirmationDialog(tr("Delete \(mailCount(mails.filter { !$0.flagged }.count))?"), isPresented: $confirmAll, titleVisibility: .visible) {
+                        Button("Delete", role: .destructive) {
+                            Task {
+                                await store.delete(mails.filter { !$0.flagged })
+                            }
+                        }
+                    } message: {
+                        Text("Favorites are kept. Emails in the trash are deleted permanently.")
+                    }
                 }
             }
             if editing {
@@ -362,15 +371,6 @@ struct MessageList: View {
                     .disabled(chosen.isEmpty)
                 }
             }
-        }
-        .confirmationDialog(tr("Delete \(mailCount(mails.filter { !$0.flagged }.count))?"), isPresented: $confirmAll, titleVisibility: .visible) {
-            Button("Delete", role: .destructive) {
-                Task {
-                    await store.delete(mails.filter { !$0.flagged })
-                }
-            }
-        } message: {
-            Text("Favorites are kept. Emails in the trash are deleted permanently.")
         }
         .sheet(isPresented: $retaining) {
             RetentionForm(folder: retentionFolder ?? "INBOX", saved: store.current?.retention?[retentionFolder ?? "INBOX"])
